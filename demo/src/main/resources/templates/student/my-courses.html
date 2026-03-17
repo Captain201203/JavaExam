@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html th:replace="~{layout :: layout(~{::section})}" xmlns:th="http://www.thymeleaf.org">
+<section>
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="mb-4"><i class="bi bi-book-half"></i> My Enrolled Courses</h2>
+                
+                <div th:if="${#lists.isEmpty(enrollments)}" class="alert alert-info">
+                    You haven't enrolled in any courses yet. <a href="/home" class="alert-link">Browse courses now!</a>
+                </div>
+
+                <div class="row" th:if="${not #lists.isEmpty(enrollments)}">
+                    <div class="col-md-6 col-lg-4 mb-4" th:each="en : ${enrollments}">
+                        <div class="card h-100 border-primary shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                <span th:text="${en.course.name}">Course Name</span>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text">
+                                    <strong><i class="bi bi-person-badge"></i> Lecturer:</strong> 
+                                    <span th:text="${en.course.lecturer}"></span><br>
+                                    
+                                    <strong><i class="bi bi-calendar-check"></i> Enrolled Date:</strong> 
+                                    <span th:text="${#temporals.format(en.enroll_date, 'dd/MM/yyyy')}"></span>
+                                </p>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0">
+                                <span class="badge bg-info text-dark" th:text="${en.course.credits + ' Credits'}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-3">
+                    <a href="/home" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</html>
